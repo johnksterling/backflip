@@ -1216,8 +1216,20 @@
      -------------------------------------------------------------------------- */
   async function handleDeepLinks() {
     const pathname = window.location.pathname;
+    const params = new URLSearchParams(window.location.search);
+    const viewParam = params.get('view');
+    if (viewParam && ['explore', 'public-folders', 'my-backflip', 'daily-routine'].includes(viewParam)) {
+      switchView(viewParam);
+    }
+    const qParam = params.get('q');
+    if (qParam) {
+      ui.searchQuery = qParam;
+      const input = document.getElementById('search-input');
+      if (input) input.value = qParam;
+      await runLiveSearch();
+    }
+
     if (pathname === '/backflip-it') {
-      const params = new URLSearchParams(window.location.search);
       openBackflipItModal(params.get('url') || '', params.get('title') || '');
     } else if (pathname.startsWith('/shared/')) {
       const folderId = decodeURIComponent(pathname.slice('/shared/'.length));

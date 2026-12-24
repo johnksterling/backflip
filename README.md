@@ -18,6 +18,19 @@ A modern, lightweight revival of **Backflip.com**—the pioneering late-1990s Sa
 
 ---
 
+## Screenshots
+
+### Explore Community & What's Hot on Backflip
+![Backflip Explore Community View](docs/screenshots/explore-community.png)
+
+### Live SQLite FTS5 Full-Text Search (BM25 + Highlighted Page Snippets)
+![Backflip SQLite FTS5 Full-Text Search](docs/screenshots/fulltext-search.png)
+
+### My Backflip — Personal Directory, Nested Folders & Indexing Controls
+![Backflip Personal Directory](docs/screenshots/my-backflip.png)
+
+---
+
 ## Repository Structure
 
 ```text
