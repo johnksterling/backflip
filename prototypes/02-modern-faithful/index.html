@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backflip — Modern Personal Directory &amp; Search Engine</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/backflip-icon.svg" />
+  <link rel="stylesheet" href="../../assets/brand.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky #660099 Top Navigation Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button
+        type="button"
+        id="btn-sidebar-toggle"
+        class="icon-btn topbar-menu-btn"
+        aria-label="Toggle folder sidebar"
+        aria-expanded="true"
+        title="Toggle sidebar"
+      >
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M3 5h14M3 10h14M3 15h14" />
+        </svg>
+      </button>
+
+      <a href="#all" id="brand-home-link" class="logo-pill" aria-label="Backflip Home">
+        <img src="../../assets/backflip-logo.svg" alt="backflip" class="logo-img" />
+      </a>
+
+      <a href="../../index.html" class="proto-back-link" title="Switch prototype">
+        &larr; All Prototypes
+      </a>
+    </div>
+
+    <!-- Command-style Instant Full-Text Search -->
+    <div class="topbar-search" role="search">
+      <div class="search-box" id="search-box">
+        <svg class="search-icon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="8.8" cy="8.8" r="5.8" />
+          <path d="M13.2 13.2L17 17" />
+        </svg>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search titles, URLs, tags, or full-text page snapshots..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Full-text bookmark search"
+        />
+        <span id="search-count-badge" class="search-count-badge" hidden>0</span>
+        <button type="button" id="btn-search-clear" class="search-clear-btn" aria-label="Clear search" hidden>&times;</button>
+        <select id="search-scope" class="search-scope-select" aria-label="Search scope" title="Search scope">
+          <option value="all">All</option>
+          <option value="my">My Backflip</option>
+          <option value="public">Public Folders</option>
+        </select>
+        <kbd class="kbd-hint" title="Press / or Cmd+K to search">/</kbd>
+      </div>
+    </div>
+
+    <!-- Primary Actions -->
+    <div class="topbar-actions">
+      <button type="button" id="btn-import-export" class="topbar-util-btn" title="Import or export bookmarks (Netscape HTML / JSON)">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 3v9m0 0l-3-3m3 3l3-3M4 14v2a1 1 0 001 1h10a1 1 0 001-1v-2" />
+        </svg>
+        <span class="btn-label">Import/Export</span>
+      </button>
+
+      <button type="button" id="btn-shortcuts" class="icon-btn topbar-help-btn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+        <span class="help-q">?</span>
+      </button>
+
+      <button type="button" id="btn-backflip-it" class="btn-cta-orange" title="Add bookmark or simulate Backflip It! bookmarklet (n)">
+        <img src="../../assets/backflip-icon.svg" alt="" class="cta-icon" />
+        <span>+ Backflip It!</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main 2-Column App Shell -->
+  <div class="app-shell" id="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Collapsible 260px Warm Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Personal Directory Navigation">
+      <div class="sidebar-scroll">
+        <!-- Smart Views -->
+        <section class="sidebar-section" aria-label="Smart Views">
+          <ul class="nav-list" id="smart-views-list">
+            <li>
+              <button type="button" class="nav-item active" data-view="all">
+                <span class="nav-icon" aria-hidden="true">&#128218;</span>
+                <span class="nav-label">All Bookmarks</span>
+                <span class="nav-count" id="count-all">0</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item nav-item-routine" data-view="routine">
+                <span class="nav-icon" aria-hidden="true">&#9749;</span>
+                <span class="nav-label">My Daily Routine</span>
+                <span class="nav-count" id="count-routine">0</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-view="untagged">
+                <span class="nav-icon" aria-hidden="true">&#127991;&#65039;</span>
+                <span class="nav-label">Untagged</span>
+                <span class="nav-count" id="count-untagged">0</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item nav-item-broken" data-view="broken">
+                <span class="nav-icon" aria-hidden="true">&#9888;&#65039;</span>
+                <span class="nav-label">Broken Links</span>
+                <span class="nav-count nav-count-danger" id="count-broken">0</span>
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Hierarchical Folder Tree -->
+        <section class="sidebar-section" aria-label="Folders">
+          <div class="sidebar-section-header">
+            <h2 class="sidebar-heading">Folders</h2>
+            <button type="button" id="btn-new-folder" class="sidebar-action-btn" title="Create new folder">
+              + New
+            </button>
+          </div>
+          <ul class="folder-tree" id="folder-tree" role="tree"></ul>
+        </section>
+
+        <!-- Tags Cloud -->
+        <section class="sidebar-section" aria-label="Tags">
+          <div class="sidebar-section-header">
+            <h2 class="sidebar-heading">Tags</h2>
+            <button type="button" id="btn-clear-tag" class="sidebar-action-btn" hidden>Clear</button>
+          </div>
+          <div class="tag-cloud" id="tag-cloud"></div>
+        </section>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <button type="button" id="btn-open-bookmarklet" class="sidebar-footer-btn" title="Get the draggable Backflip It! bookmarklet">
+          <span>&#9889; Bookmarklet</span>
+        </button>
+        <button type="button" id="btn-reset-demo" class="sidebar-footer-btn sidebar-footer-muted" title="Restore original demo bookmarks and folders">
+          Reset Demo
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Bookmark Workspace -->
+    <main class="workspace" id="workspace" role="main">
+      <!-- Breadcrumb & Folder Context Header -->
+      <div class="workspace-header">
+        <div class="workspace-title-row">
+          <div>
+            <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+            <p class="workspace-subtitle" id="workspace-subtitle"></p>
+          </div>
+          <div class="workspace-header-actions" id="workspace-header-actions"></div>
+        </div>
+
+        <!-- Filter Pills + Sort + Density Controls -->
+        <div class="workspace-toolbar">
+          <div class="filter-pills" id="filter-pills" role="group" aria-label="Filter bookmarks">
+            <button type="button" class="pill active" data-filter="all">All</button>
+            <button type="button" class="pill" data-filter="public">Public</button>
+            <button type="button" class="pill" data-filter="private">Private</button>
+            <button type="button" class="pill" data-filter="notes">With Notes</button>
+            <button type="button" class="pill" data-filter="fulltext">Full-Text Match</button>
+          </div>
+
+          <div class="toolbar-right">
+            <span class="result-summary" id="result-summary">0 links</span>
+
+            <label class="sort-wrap">
+              <span class="sr-only">Sort bookmarks</span>
+              <select id="sort-select" class="sort-select" aria-label="Sort bookmarks">
+                <option value="newest">Newest</option>
+                <option value="flips">Most Flipped</option>
+                <option value="alpha">A &ndash; Z</option>
+              </select>
+            </label>
+
+            <div class="view-toggle" role="group" aria-label="View density">
+              <button type="button" id="btn-view-list" class="view-toggle-btn active" data-density="list" title="Compact List view (v)" aria-pressed="true">
+                <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M3 4.5h12M3 9h12M3 13.5h12" />
+                </svg>
+                <span>List</span>
+              </button>
+              <button type="button" id="btn-view-card" class="view-toggle-btn" data-density="card" title="Card Grid view (v)" aria-pressed="false">
+                <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1" />
+                  <rect x="10" y="2.5" width="5.5" height="5.5" rx="1" />
+                  <rect x="2.5" y="10" width="5.5" height="5.5" rx="1" />
+                  <rect x="10" y="10" width="5.5" height="5.5" rx="1" />
+                </svg>
+                <span>Cards</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Search / Hygiene Banner (Contextual) -->
+      <div class="context-banner" id="context-banner" hidden></div>
+
+      <!-- Bookmarks Container -->
+      <div class="bookmarks-container list-view" id="bookmarks-container" role="list" aria-label="Bookmarks"></div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="empty-state" hidden>
+        <img src="../../assets/backflip-icon.svg" alt="" class="empty-icon" />
+        <h3 id="empty-title">No bookmarks found</h3>
+        <p id="empty-desc">Try clearing your search or filters, or backflip a new page into this folder.</p>
+        <div class="empty-actions">
+          <button type="button" id="btn-empty-clear" class="btn-secondary">Clear Filters</button>
+          <button type="button" id="btn-empty-add" class="btn-primary">+ Backflip a Page</button>
+        </div>
+      </div>
+
+      <!-- Subtle Workspace Footer -->
+      <footer class="workspace-footer">
+        <span>Backflip Revival &middot; Prototype 2 (Modern Faithful)</span>
+        <span class="footer-sep">&middot;</span>
+        <button type="button" id="footer-shortcuts-btn" class="link-btn">Keyboard Shortcuts (<kbd>?</kbd>)</button>
+        <span class="footer-sep">&middot;</span>
+        <a href="../../index.html">&larr; All Prototypes</a>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Slide-Over Bookmark Inspector & Editor Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="inspector-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-header">
+      <div class="drawer-tabs" role="tablist">
+        <button type="button" class="drawer-tab active" data-drawer-tab="inspect" role="tab" aria-selected="true">Inspector &amp; Snapshot</button>
+        <button type="button" class="drawer-tab" data-drawer-tab="edit" role="tab" aria-selected="false">Edit Bookmark</button>
+      </div>
+      <button type="button" id="btn-close-drawer" class="icon-btn drawer-close" aria-label="Close inspector (Esc)">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="drawer-body">
+      <!-- Inspect Panel -->
+      <div id="drawer-panel-inspect">
+        <div class="inspect-top">
+          <div class="inspect-favicon" id="inspect-favicon"></div>
+          <div class="inspect-headings">
+            <h2 id="drawer-title" class="inspect-title"></h2>
+            <a id="inspect-url" class="inspect-url" href="#" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+        </div>
+
+        <div class="inspect-actions-bar">
+          <a id="inspect-open-btn" class="btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">Open Link &nearr;</a>
+          <button type="button" id="inspect-routine-btn" class="btn-secondary btn-sm">&#9749; Daily Routine</button>
+          <button type="button" id="inspect-edit-btn" class="btn-secondary btn-sm">Edit</button>
+          <button type="button" id="inspect-delete-btn" class="btn-danger-ghost btn-sm">Delete</button>
+        </div>
+
+        <!-- Link Health & Wayback Fallback Card -->
+        <div class="health-card" id="inspect-health-card"></div>
+
+        <!-- Metadata Grid -->
+        <dl class="meta-grid" id="inspect-meta-grid"></dl>
+
+        <!-- Notes & Tags -->
+        <div class="inspect-section">
+          <h3 class="inspect-label">Notes</h3>
+          <p id="inspect-notes" class="inspect-notes"></p>
+        </div>
+
+        <div class="inspect-section">
+          <h3 class="inspect-label">Tags</h3>
+          <div id="inspect-tags" class="inspect-tags"></div>
+        </div>
+
+        <!-- Reader Snapshot Preview -->
+        <div class="inspect-section">
+          <div class="snapshot-header">
+            <h3 class="inspect-label">Cached Reader Snapshot</h3>
+            <span class="snapshot-badge">Full-Text Indexed</span>
+          </div>
+          <div class="reader-snapshot" id="inspect-snapshot"></div>
+        </div>
+      </div>
+
+      <!-- Edit Form Panel -->
+      <form id="drawer-panel-edit" class="edit-form" hidden>
+        <input type="hidden" id="edit-id" />
+
+        <div class="form-field">
+          <label for="edit-title">Title</label>
+          <input type="text" id="edit-title" required />
+        </div>
+
+        <div class="form-field">
+          <label for="edit-url">URL</label>
+          <input type="url" id="edit-url" required placeholder="https://example.com" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="edit-folder">Folder</label>
+            <select id="edit-folder"></select>
+          </div>
+
+          <div class="form-field">
+            <label for="edit-status">Link Status</label>
+            <select id="edit-status">
+              <option value="ok">Healthy (200 OK)</option>
+              <option value="redirect">Redirect (301)</option>
+              <option value="broken">Broken (404 / Dead)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="edit-tags">Tags <span class="field-hint">(comma-separated)</span></label>
+          <input type="text" id="edit-tags" placeholder="design, css, reference" />
+        </div>
+
+        <div class="form-field">
+          <label for="edit-description">Notes / Description</label>
+          <textarea id="edit-description" rows="3" placeholder="Why did you backflip this page?"></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="edit-indexed-text">Cached Full-Text Reader Excerpt</label>
+          <textarea id="edit-indexed-text" rows="4" placeholder="Archived page text indexed for full-text search..."></textarea>
+        </div>
+
+        <label class="checkbox-field">
+          <input type="checkbox" id="edit-routine" />
+          <span>Pin to <strong>My Daily Routine</strong></span>
+        </label>
+
+        <div class="form-actions">
+          <button type="button" id="btn-cancel-edit" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Modal Backdrop -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden></div>
+
+  <!-- Modal 1: "Backflip It!" Quick-Save & Bookmarklet Simulator -->
+  <div class="modal" id="modal-backflip-it" role="dialog" aria-modal="true" aria-labelledby="modal-bf-title" hidden>
+    <div class="modal-header modal-header-purple">
+      <div class="modal-brand-row">
+        <img src="../../assets/backflip-icon.svg" alt="" class="modal-brand-icon" />
+        <div>
+          <h2 id="modal-bf-title" class="modal-title">Backflip It!</h2>
+          <p class="modal-subtitle">One-click personal directory capture &amp; bookmarklet</p>
+        </div>
+      </div>
+      <button type="button" class="icon-btn modal-close" data-close-modal aria-label="Close modal">&times;</button>
+    </div>
+
+    <div class="modal-tabs" role="tablist">
+      <button type="button" class="modal-tab active" data-bf-tab="simulator" role="tab" aria-selected="true">Quick Save / Simulator</button>
+      <button type="button" class="modal-tab" data-bf-tab="bookmarklet" role="tab" aria-selected="false">Install Bookmarklet</button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Tab 1: Quick-Save & Live Bookmarklet Simulator -->
+      <div id="bf-panel-simulator">
+        <div class="sim-presets">
+          <span class="sim-label">Simulate flipping a live page:</span>
+          <div class="sim-chips" id="sim-preset-chips"></div>
+        </div>
+
+        <form id="backflip-it-form" class="modal-form">
+          <div class="form-field">
+            <label for="bf-url">Page URL</label>
+            <input type="url" id="bf-url" required placeholder="https://..." />
+          </div>
+
+          <div class="form-field">
+            <label for="bf-title">Page Title</label>
+            <input type="text" id="bf-title" required placeholder="Article or site title" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="bf-folder">File into Folder</label>
+              <select id="bf-folder"></select>
+            </div>
+            <div class="form-field">
+              <label for="bf-tags">Tags</label>
+              <input type="text" id="bf-tags" placeholder="web, inspiration, reading" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="bf-notes">Notes</label>
+            <textarea id="bf-notes" rows="2" placeholder="Optional personal note..."></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="bf-snapshot">Captured Page Excerpt <span class="field-hint">(indexed for full-text search)</span></label>
+            <textarea id="bf-snapshot" rows="2" placeholder="Selected text or page summary..."></textarea>
+          </div>
+
+          <label class="checkbox-field">
+            <input type="checkbox" id="bf-routine" />
+            <span>Add to <strong>My Daily Routine</strong></span>
+          </label>
+
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
+            <button type="submit" class="btn-cta-orange">Save to My Backflip</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab 2: Draggable Bookmarklet -->
+      <div id="bf-panel-bookmarklet" hidden>
+        <div class="bookmarklet-card">
+          <p class="bookmarklet-lead">
+            Drag this button onto your browser&rsquo;s bookmarks bar to capture any webpage into Backflip in one click:
+          </p>
+          <div class="bookmarklet-drag-zone">
+            <a id="bookmarklet-drag-link" class="bookmarklet-pill" href="#" title="Drag me to your bookmarks bar!">
+              <img src="../../assets/backflip-icon.svg" alt="" width="18" height="18" />
+              <span>Backflip It!</span>
+            </a>
+            <span class="drag-hint">&larr; Drag to Bookmarks Bar</span>
+          </div>
+          <div class="bookmarklet-code-wrap">
+            <div class="bookmarklet-code-head">
+              <span>Bookmarklet Source</span>
+              <button type="button" id="btn-copy-bookmarklet" class="btn-secondary btn-xs">Copy Code</button>
+            </div>
+            <pre class="code-snippet" id="bookmarklet-code"></pre>
+          </div>
+          <p class="bookmarklet-note">
+            Works anywhere: clicking the bookmarklet on any webpage opens this app with <code>?action=flip&amp;url=...&amp;title=...&amp;selection=...</code> pre-filled and ready to file.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Folder Create / Edit / Share -->
+  <div class="modal" id="modal-folder" role="dialog" aria-modal="true" aria-labelledby="modal-folder-title" hidden>
+    <div class="modal-header">
+      <h2 id="modal-folder-title" class="modal-title">New Folder</h2>
+      <button type="button" class="icon-btn modal-close" data-close-modal aria-label="Close modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="folder-form" class="modal-form">
+        <input type="hidden" id="fld-id" />
+
+        <div class="form-field">
+          <label for="fld-name">Folder Name</label>
+          <input type="text" id="fld-name" required placeholder="e.g. Web Standards" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="fld-parent">Parent Folder</label>
+            <select id="fld-parent"></select>
+          </div>
+
+          <div class="form-field">
+            <label for="fld-visibility">Visibility</label>
+            <select id="fld-visibility">
+              <option value="public">Public (Shareable Directory)</option>
+              <option value="private">Private (Only Me)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="fld-desc">Description</label>
+          <input type="text" id="fld-desc" placeholder="Short summary of what lives in this folder" />
+        </div>
+
+        <!-- Shareable Link Preview -->
+        <div class="share-link-box" id="fld-share-box" hidden>
+          <label class="inspect-label">Shareable Folder Link</label>
+          <div class="share-link-row">
+            <input type="text" id="fld-share-url" readonly />
+            <button type="button" id="btn-copy-folder-link" class="btn-secondary btn-sm">Copy</button>
+          </div>
+          <p class="share-link-hint" id="fld-share-hint"></p>
+        </div>
+
+        <div class="form-actions form-actions-split">
+          <button type="button" id="btn-delete-folder" class="btn-danger-ghost" hidden>Delete Folder</button>
+          <div class="form-actions-right">
+            <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
+            <button type="submit" class="btn-primary">Save Folder</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Netscape HTML & JSON Import / Export -->
+  <div class="modal" id="modal-io" role="dialog" aria-modal="true" aria-labelledby="modal-io-title" hidden>
+    <div class="modal-header">
+      <h2 id="modal-io-title" class="modal-title">Import &amp; Export Bookmarks</h2>
+      <button type="button" class="icon-btn modal-close" data-close-modal aria-label="Close modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="io-section">
+        <h3 class="io-heading">Export Your Directory</h3>
+        <p class="io-desc">Take your folders and links anywhere in standard browser format or full-fidelity JSON.</p>
+        <div class="io-btn-row">
+          <button type="button" id="btn-export-html" class="btn-primary">Download Netscape HTML (bookmarks.html)</button>
+          <button type="button" id="btn-export-json" class="btn-secondary">Download JSON</button>
+        </div>
+      </div>
+
+      <hr class="io-divider" />
+
+      <div class="io-section">
+        <h3 class="io-heading">Import Bookmarks</h3>
+        <p class="io-desc">Drop a Chrome, Firefox, Safari, or Netscape <code>bookmarks.html</code> export (or Backflip <code>.json</code>), or paste HTML below.</p>
+
+        <div class="dropzone" id="import-dropzone">
+          <input type="file" id="import-file-input" accept=".html,.htm,.json" hidden />
+          <p class="dropzone-text"><strong>Drop bookmarks.html or .json here</strong> or <button type="button" id="btn-browse-file" class="link-btn">choose a file</button></p>
+        </div>
+
+        <div class="form-field" style="margin-top: 12px;">
+          <div class="paste-header">
+            <label for="import-paste">Or paste Netscape HTML / JSON</label>
+            <button type="button" id="btn-load-sample-html" class="link-btn">Load sample Netscape HTML</button>
+          </div>
+          <textarea id="import-paste" rows="4" placeholder="<!DOCTYPE NETSCAPE-Bookmark-file-1>&#10;<DL><p>&#10;  <DT><H3>Retro Gems</H3>&#10;  <DL><p>&#10;    <DT><A HREF=&quot;https://...&quot;>Example</A>&#10;  </DL><p>&#10;</DL><p>"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" data-close-modal>Close</button>
+          <button type="button" id="btn-run-import" class="btn-cta-orange">Import Bookmarks</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Keyboard Shortcuts Cheat Sheet -->
+  <div class="modal modal-sm" id="modal-shortcuts" role="dialog" aria-modal="true" aria-labelledby="modal-keys-title" hidden>
+    <div class="modal-header">
+      <h2 id="modal-keys-title" class="modal-title">Keyboard Shortcuts</h2>
+      <button type="button" class="icon-btn modal-close" data-close-modal aria-label="Close modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <ul class="shortcuts-list">
+        <li><span>Focus full-text search</span><span><kbd>/</kbd> or <kbd>&#8984;K</kbd></span></li>
+        <li><span>New bookmark (Backflip It!)</span><span><kbd>n</kbd></span></li>
+        <li><span>Toggle List / Card view</span><span><kbd>v</kbd></span></li>
+        <li><span>Next / previous bookmark</span><span><kbd>j</kbd> / <kbd>k</kbd></span></li>
+        <li><span>Open selected bookmark</span><span><kbd>Enter</kbd></span></li>
+        <li><span>Inspect / edit selected bookmark</span><span><kbd>e</kbd></span></li>
+        <li><span>Show this cheat sheet</span><span><kbd>?</kbd></span></li>
+        <li><span>Close drawer or modal</span><span><kbd>Esc</kbd></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

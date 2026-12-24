@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Backflip icon">
+  <title>Backflip</title>
+  <!-- Circular orange badge inspired by the original "My Backflip" promo emblem -->
+  <circle cx="32" cy="32" r="30" fill="#ff9900"/>
+  <circle cx="32" cy="32" r="28.5" fill="none" stroke="#fff3cc" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- White mid-backflip acrobat silhouette centered in badge -->
+  <g fill="#ffffff" transform="translate(7.5, 8.5) scale(0.92)">
+    <path d="M 10.5 5.2
+             C 19.5 1.8, 30.8 4.8, 35.8 16.5
+             C 42.0 21.5, 48.2 31.5, 48.8 46.2
+             C 47.6 46.8, 46.2 46.5, 45.4 45.2
+             C 44.0 36.2, 40.2 30.2, 34.4 29.5
+             C 33.4 36.8, 30.2 43.2, 24.4 47.5
+             C 22.8 47.7, 21.4 47.2, 21.2 46.4
+             C 26.8 39.8, 28.4 31.8, 26.0 24.5
+             C 23.6 18.2, 18.6 15.8, 14.4 17.6
+             C 11.2 19.0, 10.8 24.2, 15.2 29.8
+             C 13.8 31.4, 12.2 32.2, 10.8 31.6
+             C 5.6 25.4, 6.2 15.8, 12.6 12.4
+             C 16.0 10.6, 20.6 10.8, 24.6 13.0
+             C 22.0 7.6, 16.4 5.8, 10.5 6.8
+             Z"/>
+    <ellipse cx="38.2" cy="39.8" rx="3.1" ry="5.6" transform="rotate(-16 38.2 39.8)"/>
+  </g>
+</svg>

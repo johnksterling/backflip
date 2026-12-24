@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backflip | Stop Bookmarking and Start Backflipping Your Favorite Places</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/backflip-icon.svg">
+  <link rel="stylesheet" href="../../assets/brand.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bf-body">
+
+  <!-- Classic 2px #660099 Framed Portal Shell -->
+  <div class="portal-shell" id="portalShell">
+
+    <!-- ====================================================================
+         1. TOP HEADER BAR (#660099 with Stepped White Logo Tab)
+         ==================================================================== -->
+    <header class="portal-header" role="banner">
+      <table class="header-table" cellpadding="0" cellspacing="0" border="0" width="100%">
+        <tr>
+          <!-- LEFT COLUMN (278px): White-backed Logo + Curved Transition + Member Login -->
+          <td class="header-left-col" width="278" valign="top">
+            <div class="logo-tab">
+              <a href="#home" class="logo-link" id="logoHomeLink" title="Backflip Home — Stop Bookmarking and Start Backflipping Your Favorite Places">
+                <img src="../../assets/backflip-logo.svg" alt="backflip" width="224" height="55" class="logo-img">
+              </a>
+              <!-- Smooth curved white-to-purple right edge echoing r3_myb2_logo.gif -->
+              <svg class="logo-curve" viewBox="0 0 42 58" width="42" height="58" aria-hidden="true" preserveAspectRatio="none">
+                <path d="M0,0 L42,0 L42,12 C24,12 22,58 0,58 Z" fill="#ffffff"/>
+              </svg>
+            </div>
+
+            <!-- Member Login (Logged-Out) / Signed-In Member Bar (Logged-In) -->
+            <div class="member-box" id="memberBox">
+              <!-- Populated dynamically by app.js -->
+            </div>
+          </td>
+
+          <!-- RIGHT COLUMN (Fluid): 12px White Top Strip + Marketing Banner + Classic Tabs -->
+          <td class="header-right-col" valign="top">
+            <!-- Stepped 12px+ white top strip matching r3_myb2_logo.gif silhouette -->
+            <div class="header-white-strip">
+              <span class="strip-tagline">Stop Bookmarking and Start Backflipping Your Favorite Places</span>
+              <span class="strip-nav">
+                <a href="../../index.html" class="proto-back-link">&larr; All Prototypes</a>
+              </span>
+            </div>
+
+            <!-- Purple marketing banner area -->
+            <div class="header-banner-area">
+              <div class="marketing-banner" id="marketingBanner">
+                <div class="marketing-copy">
+                  <div class="marketing-title">
+                    <span class="marketing-badge">FREE!</span>
+                    Join Backflip &mdash; <em>Your Personal Directory &amp; Search Engine</em>
+                  </div>
+                  <p class="marketing-desc">
+                    Backflip provides you with a new view of the World Wide Web&mdash;your view.
+                    Web-based bookmarks under your control and privacy, searchable from any web-connected computer.
+                  </p>
+                </div>
+                <div class="marketing-cta-col">
+                  <button type="button" class="retro-pill-btn retro-pill-sm" id="headerJoinBtn">Start Backflipping &raquo;</button>
+                  <button type="button" class="retro-flip-cta" id="headerFlipBtn" title="Simulate the 1-click Backflip It! browser popup">
+                    <img src="../../assets/backflip-icon.svg" alt="" width="15" height="15">
+                    Backflip It!
+                  </button>
+                </div>
+              </div>
+
+              <!-- Classic 2000-2004 Portal Navigation Tabs -->
+              <nav class="portal-tabs" aria-label="Primary portal navigation" id="portalTabs">
+                <button type="button" class="portal-tab is-active" data-view="home">Portal Home</button>
+                <button type="button" class="portal-tab" data-view="directory">My Backflip <span class="tab-count" id="tabBookmarkCount">0</span></button>
+                <button type="button" class="portal-tab" data-view="public">Public Folders</button>
+                <button type="button" class="portal-tab" data-view="routine">My Daily Routine <span class="tab-count" id="tabRoutineCount">0</span></button>
+                <button type="button" class="portal-tab tab-accent" id="tabBackflipIt">+ Backflip It!</button>
+                <button type="button" class="portal-tab" id="tabImportExport">Import / Export</button>
+              </nav>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </header>
+
+    <!-- ====================================================================
+         2. TWO-COLUMN PORTAL BODY (2px #660099 Outer & Column Divider Borders)
+         ==================================================================== -->
+    <table class="portal-body-table" cellpadding="0" cellspacing="0" border="0" width="100%">
+      <tr>
+        <!-- LEFT SIDEBAR (208px fixed, #ffcc66 golden-yellow) -->
+        <td class="left-sidebar" width="208" valign="top">
+          <aside aria-label="Backflip Features and News">
+
+            <!-- Promo Card 1: My Daily Routine (208x146, scanline texture + coffee mug watermark) -->
+            <section class="promo-card promo-routine">
+              <svg class="coffee-watermark" viewBox="0 0 90 90" width="84" height="84" aria-hidden="true">
+                <g fill="none" stroke="#d4921c" stroke-width="3" stroke-linecap="round">
+                  <path d="M26 24 C24 17, 30 14, 28 8"/>
+                  <path d="M38 22 C36 15, 42 12, 40 6"/>
+                  <path d="M50 24 C48 17, 54 14, 52 8"/>
+                  <rect x="18" y="32" width="42" height="38" rx="4" fill="#f3b642" fill-opacity="0.35"/>
+                  <path d="M60 39 H69 C75 39, 75 58, 69 58 H60"/>
+                  <path d="M12 74 H66" stroke-width="4"/>
+                </g>
+              </svg>
+              <div class="promo-routine-inner">
+                <h2 class="promo-title-routine">My Daily Routine</h2>
+                <p class="promo-body">The easiest way to visit the sites you use everyday.</p>
+                <div class="promo-actions">
+                  <a href="#whats-this" class="promo-sublink" id="routineWhatsThis">what's this?</a>
+                  <button type="button" class="retro-pill-btn" id="sidebarTryRoutineBtn">Try It!</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Promo Card 2: My Backflip (208x145, #fff3cc top strip + orange acrobat badge) -->
+            <section class="promo-card promo-mybackflip">
+              <div class="promo-myb-header">
+                <img src="../../assets/backflip-icon.svg" alt="" width="24" height="24" class="promo-myb-icon">
+                <span class="promo-myb-title">My Backflip</span>
+              </div>
+              <div class="promo-myb-inner">
+                <p class="promo-body">Get your own Personal Directory and Search Engine</p>
+                <div class="promo-actions">
+                  <a href="#learn-more" class="promo-sublink" id="mybLearnMore">Learn More</a>
+                  <button type="button" class="retro-pill-btn" id="sidebarStartHereBtn">Start Here</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Quick Personal Folder Tree (visible when logged in or in Directory view) -->
+            <section class="sidebar-folders-box" id="sidebarFoldersBox">
+              <div class="sidebar-folders-hdr">
+                <span>My Folders</span>
+                <button type="button" class="sidebar-mini-btn" id="sidebarNewFolderBtn" title="Create new folder">+ New</button>
+              </div>
+              <div class="sidebar-folders-list" id="sidebarFoldersList">
+                <!-- Populated by app.js -->
+              </div>
+            </section>
+
+            <!-- Backflip News (208x36 graphic header + 10px Verdana press quotes + PC Mag badge) -->
+            <section class="news-module">
+              <div class="news-header">
+                <span class="news-header-text">Backflip News</span>
+              </div>
+              <div class="news-body">
+                <div class="news-lead">Backflip in the news:</div>
+                <ul class="news-list">
+                  <li>
+                    &ldquo;<a href="#press-fastcompany" class="news-link" data-press="fastcompany">You'll really flip over this feature</a>&rdquo;
+                    <span class="news-source">&mdash; FastCompany</span>
+                  </li>
+                  <li>
+                    &ldquo;<a href="#press-traffick" class="news-link" data-press="traffick">Someday, We'll all Backflip</a>&rdquo;
+                    <span class="news-source">&mdash; Traffick</span>
+                  </li>
+                  <li>
+                    &ldquo;<a href="#press-pcmag" class="news-link" data-press="pcmag">PC Magazine's Top 100 Web sites</a>&rdquo;
+                    <span class="news-source">&mdash; PC Magazine</span>
+                  </li>
+                  <li>
+                    &ldquo;<a href="#press-interactive" class="news-link" data-press="interactive">Smarter Ways to Slice &amp; Dice the Web</a>&rdquo;
+                    <span class="news-source">&mdash; Inter@ctive Week Online</span>
+                  </li>
+                  <li>
+                    &ldquo;<a href="#press-pcworld" class="news-link" data-press="pcworld">Show Off Your Web Links</a>&rdquo;
+                    <span class="news-source">&mdash; PCWorld.com</span>
+                  </li>
+                </ul>
+
+                <!-- 70x75 PC Magazine Top 100 Award Badge -->
+                <div class="award-badge-wrap">
+                  <svg class="pcmag-badge" viewBox="0 0 70 75" width="70" height="75" role="img" aria-label="PC Magazine Top 100 Web Sites Award">
+                    <rect x="1" y="1" width="68" height="73" rx="4" fill="#ffffff" stroke="#660099" stroke-width="2"/>
+                    <rect x="3" y="3" width="64" height="19" rx="2" fill="#cc0000"/>
+                    <text x="35" y="16" text-anchor="middle" fill="#ffffff" font-family="Verdana, sans-serif" font-size="9" font-weight="700">PC MAG</text>
+                    <text x="35" y="36" text-anchor="middle" fill="#660099" font-family="Verdana, sans-serif" font-size="11" font-weight="700">TOP 100</text>
+                    <text x="35" y="48" text-anchor="middle" fill="#333333" font-family="Verdana, sans-serif" font-size="8" font-weight="700">WEB SITES</text>
+                    <rect x="11" y="54" width="48" height="14" rx="2" fill="#ff9900"/>
+                    <text x="35" y="64" text-anchor="middle" fill="#ffffff" font-family="Verdana, sans-serif" font-size="8" font-weight="700">★ 2000 ★</text>
+                  </svg>
+                </div>
+              </div>
+            </section>
+
+          </aside>
+        </td>
+
+        <!-- RIGHT MAIN CONTENT PANE (Fluid 100%, #ffffff background) -->
+        <td class="main-content-cell" valign="top">
+          <main class="main-pane" id="mainPane">
+
+            <!-- TOP GRAY STRIP (#eeeef1): 468x60 Promo Banner + Search Bar -->
+            <div class="top-gray-strip">
+              <!-- Classic 468x60 House Banner Ad Slot -->
+              <div class="banner-ad-wrap" id="bannerAdWrap">
+                <button type="button" class="house-banner-468" id="bannerFlipTrigger" title="Click to try the Backflip It! browser bookmarklet popup">
+                  <span class="banner-left">
+                    <img src="../../assets/backflip-icon.svg" alt="" width="34" height="34">
+                  </span>
+                  <span class="banner-mid">
+                    <span class="banner-headline">NEW! One-Click &ldquo;Backflip It!&rdquo; Browser Button</span>
+                    <span class="banner-sub">Save &amp; full-text index any webpage into your Personal Directory in 1 second!</span>
+                  </span>
+                  <span class="banner-cta">Try It Now &raquo;</span>
+                </button>
+              </div>
+
+              <!-- Classic Backflip Search Bar -->
+              <form class="search-bar-form" id="searchForm" role="search" autocomplete="off">
+                <div class="search-row">
+                  <label for="searchInput" class="search-label-graphic">Search</label>
+                  <input type="text" id="searchInput" class="nsform search-input" size="30" placeholder="Search titles, URLs, notes &amp; cached page text..." aria-label="Search Backflip">
+                  <button type="submit" class="go-btn-20" title="Search Now">GO</button>
+                  <button type="button" class="search-clear-btn" id="searchClearBtn" hidden title="Clear search">&times; Clear</button>
+                </div>
+                <div class="search-scope-row" role="radiogroup" aria-label="Search scope">
+                  <label class="scope-radio">
+                    <input type="radio" name="searchScope" value="mybackflip">
+                    <span>My Backflip</span>
+                  </label>
+                  <label class="scope-radio">
+                    <input type="radio" name="searchScope" value="public" checked>
+                    <span>Public Folders</span>
+                  </label>
+                  <label class="scope-radio">
+                    <input type="radio" name="searchScope" value="web">
+                    <span>The Web <em class="yahoo-hint">(Yahoo! Search)</em></span>
+                  </label>
+                </div>
+              </form>
+            </div>
+
+            <!-- Toast / Status Notification Bar -->
+            <div class="status-banner" id="statusBanner" role="status" aria-live="polite" hidden></div>
+
+            <!-- DYNAMIC CONTENT VIEWPORT (Portal Home / My Backflip Directory / Public Folders / Search / Daily Routine) -->
+            <div class="content-viewport" id="contentViewport">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+
+            <!-- CLASSIC FOOTER -->
+            <footer class="portal-footer" role="contentinfo">
+              <div class="footer-links">
+                <a href="#news" data-info="news">News</a> |
+                <a href="#about" data-info="about">About Backflip</a> |
+                <a href="#jobs" data-info="jobs">Jobs</a> |
+                <a href="#contact" data-info="contact">Contact Us</a> |
+                <a href="#privacy" data-info="privacy">Privacy</a> |
+                <a href="#help" data-info="help">Help</a> |
+                <a href="../../index.html">&larr; All Prototypes</a>
+              </div>
+              <div class="footer-copy">
+                &copy; 1999-2000 Backflip, Inc. All rights reserved.
+                &middot;
+                <button type="button" class="footer-reset-link" id="footerResetBtn">Reset Demo Data</button>
+              </div>
+            </footer>
+
+          </main>
+        </td>
+      </tr>
+    </table>
+
+  </div><!-- /.portal-shell -->
+
+  <!-- ======================================================================
+       RETRO POPUP / MODAL OVERLAYS
+       ====================================================================== -->
+
+  <!-- 1. "Backflip It!" Retro Popup Simulator -->
+  <div class="modal-backdrop" id="backflipItModal" hidden aria-hidden="true">
+    <div class="retro-window retro-window-flip" role="dialog" aria-modal="true" aria-labelledby="flipModalTitle">
+      <div class="retro-titlebar">
+        <span class="retro-titlebar-left">
+          <img src="../../assets/backflip-icon.svg" alt="" width="16" height="16">
+          <span id="flipModalTitle">Backflip This Page &mdash; Backflip.com</span>
+        </span>
+        <button type="button" class="retro-close-btn" data-close-modal="backflipItModal" aria-label="Close">X</button>
+      </div>
+      <div class="retro-window-body">
+        <div class="flip-sim-bar">
+          <label for="flipSampleSelect" class="bold">Simulate clicking bookmarklet on:</label>
+          <select id="flipSampleSelect" class="nsform">
+            <option value="0">Slashdot: News for Nerds, Stuff that Matters</option>
+            <option value="1">CSS-Tricks: A Complete Guide to Flexbox</option>
+            <option value="2">Internet Archive: Wayback Machine (1999)</option>
+            <option value="3">Paul Graham: Beating the Averages (2001)</option>
+            <option value="4">San Francisco Chronicle: Bay Area Coffee Guide</option>
+            <option value="custom">-- Enter Custom Webpage --</option>
+          </select>
+        </div>
+
+        <form id="backflipItForm" class="retro-form">
+          <table class="form-table" cellpadding="4" cellspacing="0" border="0" width="100%">
+            <tr>
+              <td class="form-label" width="100"><label for="flipTitle">Page Title:</label></td>
+              <td><input type="text" id="flipTitle" class="nsform full-input" required></td>
+            </tr>
+            <tr>
+              <td class="form-label"><label for="flipUrl">URL:</label></td>
+              <td><input type="url" id="flipUrl" class="nsform full-input" required placeholder="https://..."></td>
+            </tr>
+            <tr>
+              <td class="form-label"><label for="flipFolder">Save to Folder:</label></td>
+              <td>
+                <div class="inline-field">
+                  <select id="flipFolder" class="nsform flex-input"></select>
+                  <button type="button" class="retro-btn-secondary" id="flipQuickNewFolderBtn">+ New Folder</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="form-label"><label for="flipDesc">Notes:</label></td>
+              <td><textarea id="flipDesc" class="nsform full-input" rows="2" placeholder="Why are you backflipping this page?"></textarea></td>
+            </tr>
+            <tr>
+              <td class="form-label"><label for="flipTags">Keywords/Tags:</label></td>
+              <td><input type="text" id="flipTags" class="nsform full-input" placeholder="comma, separated, tags"></td>
+            </tr>
+            <tr>
+              <td class="form-label"><label for="flipIndexed">Cached Text:</label></td>
+              <td><textarea id="flipIndexed" class="nsform full-input" rows="2" placeholder="Simulated full-text page content for instant search..."></textarea></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="flipRoutine">
+                  <span>Include in <strong>My Daily Routine</strong></span>
+                </label>
+              </td>
+            </tr>
+          </table>
+          <div class="retro-form-footer">
+            <button type="submit" class="retro-pill-btn">Backflip It!</button>
+            <button type="button" class="retro-btn-secondary" data-close-modal="backflipItModal">Cancel</button>
+          </div>
+        </form>
+
+        <div class="bookmarklet-box">
+          <div class="flipit">Get the real &ldquo;Backflip It!&rdquo; Browser Button:</div>
+          <p class="subtext">
+            Drag this link to your browser's Links / Bookmarks bar:
+            <a id="realBookmarkletLink" class="bookmarklet-pill" href="#">Backflip It!</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. "Tour It!" Preview Modal -->
+  <div class="modal-backdrop" id="tourModal" hidden aria-hidden="true">
+    <div class="retro-window retro-window-tour" role="dialog" aria-modal="true" aria-labelledby="tourModalTitle">
+      <div class="retro-titlebar">
+        <span class="retro-titlebar-left">
+          <img src="../../assets/backflip-icon.svg" alt="" width="16" height="16">
+          <span id="tourModalTitle">Backflip Tour It!</span>
+        </span>
+        <button type="button" class="retro-close-btn" data-close-modal="tourModal" aria-label="Close">X</button>
+      </div>
+      <div class="tour-toolbar">
+        <div class="tour-nav-group">
+          <button type="button" class="retro-btn-secondary" id="tourPrevBtn">&laquo; Prev</button>
+          <span class="tour-counter" id="tourCounter">Site 1 of 5</span>
+          <button type="button" class="retro-btn-secondary" id="tourNextBtn">Next &raquo;</button>
+        </div>
+        <div class="tour-action-group">
+          <button type="button" class="retro-pill-btn retro-pill-xs" id="tourFlipBtn">+ Flip to My Backflip</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="retro-btn-secondary" id="tourOpenExternal">Open Site &nearr;</a>
+        </div>
+      </div>
+      <div class="tour-preview-body" id="tourPreviewBody">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Add / Edit Bookmark Modal -->
+  <div class="modal-backdrop" id="bookmarkModal" hidden aria-hidden="true">
+    <div class="retro-window" role="dialog" aria-modal="true" aria-labelledby="bookmarkModalTitle">
+      <div class="retro-titlebar">
+        <span class="retro-titlebar-left">
+          <img src="../../assets/backflip-icon.svg" alt="" width="16" height="16">
+          <span id="bookmarkModalTitle">Add Bookmark</span>
+        </span>
+        <button type="button" class="retro-close-btn" data-close-modal="bookmarkModal" aria-label="Close">X</button>
+      </div>
+      <div class="retro-window-body">
+        <form id="bookmarkForm" class="retro-form">
+          <input type="hidden" id="bmId">
+          <table class="form-table" cellpadding="4" cellspacing="0" border="0" width="100%">
+            <tr>
+              <td class="form-label" width="105"><label for="bmTitle">Title:</label></td>
+              <td><input type="text" id="bmTitle" class="nsform full-input" required></td>
+            </tr>
+            <tr>
+              <td class="form-label"><label for="bmUrl">URL:</label></td>
+              <td><input type="url" id="bmUrl" class="nsform full-input" required placeholder="https://example.com"></td>
+            </tr>
+            <tr>
+              <td class="form-label"><label for="bmFolder">Folder:</label></td>
+              <td><select id="bmFolder" class="nsform full-input"></select></td>
+            </tr>
+            <tr>
+              <td class="form-label"><label for="bmDesc">Description:</label></td>
+              <td><textarea id="bmDesc" class="nsform full-input" rows="2"></textarea></td>
+            </tr>
+            <tr>
+              <td class="form-label"><label for="bmTags">Tags:</label></td>
+              <td><input type="text" id="bmTags" class="nsform full-input" placeholder="reference, web, tools"></td>
+            </tr>
+            <tr>
+              <td class="form-label"><label for="bmIndexed">Cached Text:</label></td>
+              <td><textarea id="bmIndexed" class="nsform full-input" rows="3" placeholder="Optional page text indexed by Backflip Search..."></textarea></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="bmRoutine">
+                  <span>Show in <strong>My Daily Routine</strong></span>
+                </label>
+              </td>
+            </tr>
+          </table>
+          <div class="retro-form-footer">
+            <button type="submit" class="retro-pill-btn">Save Bookmark</button>
+            <button type="button" class="retro-btn-secondary" data-close-modal="bookmarkModal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Create / Edit Folder Modal -->
+  <div class="modal-backdrop" id="folderModal" hidden aria-hidden="true">
+    <div class="retro-window" role="dialog" aria-modal="true" aria-labelledby="folderModalTitle">
+      <div class="retro-titlebar">
+        <span class="retro-titlebar-left">
+          <img src="../../assets/backflip-icon.svg" alt="" width="16" height="16">
+          <span id="folderModalTitle">Create New Folder</span>
+        </span>
+        <button type="button" class="retro-close-btn" data-close-modal="folderModal" aria-label="Close">X</button>
+      </div>
+      <div class="retro-window-body">
+        <form id="folderForm" class="retro-form">
+          <input type="hidden" id="fldId">
+          <table class="form-table" cellpadding="4" cellspacing="0" border="0" width="100%">
+            <tr>
+              <td class="form-label" width="110"><label for="fldName">Folder Name:</label></td>
+              <td><input type="text" id="fldName" class="nsform full-input" required placeholder="e.g. Web Engineering"></td>
+            </tr>
+            <tr>
+              <td class="form-label"><label for="fldParent">Parent Folder:</label></td>
+              <td><select id="fldParent" class="nsform full-input"></select></td>
+            </tr>
+            <tr>
+              <td class="form-label"><label for="fldDesc">Description:</label></td>
+              <td><input type="text" id="fldDesc" class="nsform full-input" placeholder="Short description of this folder"></td>
+            </tr>
+            <tr>
+              <td class="form-label">Visibility:</td>
+              <td>
+                <label class="scope-radio">
+                  <input type="radio" name="fldVisibility" value="private" checked>
+                  <span><strong>Private</strong> (Only you)</span>
+                </label>
+                &nbsp;&nbsp;
+                <label class="scope-radio">
+                  <input type="radio" name="fldVisibility" value="public">
+                  <span><strong>Public</strong> (Listed in Public Folders)</span>
+                </label>
+              </td>
+            </tr>
+          </table>
+          <div class="retro-form-footer">
+            <button type="submit" class="retro-pill-btn">Save Folder</button>
+            <button type="button" class="retro-btn-secondary" data-close-modal="folderModal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Import / Export Modal (Netscape HTML & JSON) -->
+  <div class="modal-backdrop" id="importExportModal" hidden aria-hidden="true">
+    <div class="retro-window" role="dialog" aria-modal="true" aria-labelledby="ieModalTitle">
+      <div class="retro-titlebar">
+        <span class="retro-titlebar-left">
+          <img src="../../assets/backflip-icon.svg" alt="" width="16" height="16">
+          <span id="ieModalTitle">Import &amp; Export Bookmarks</span>
+        </span>
+        <button type="button" class="retro-close-btn" data-close-modal="importExportModal" aria-label="Close">X</button>
+      </div>
+      <div class="retro-window-body">
+        <div class="ie-section">
+          <div class="head">Export My Backflip</div>
+          <p class="subtext">Download your entire personal directory and folder hierarchy at any time.</p>
+          <div class="ie-btn-row">
+            <button type="button" class="retro-pill-btn retro-pill-sm" id="exportHtmlBtn">Download Netscape bookmarks.html</button>
+            <button type="button" class="retro-btn-secondary" id="exportJsonBtn">Download JSON Backup</button>
+          </div>
+        </div>
+        <hr class="retro-hr">
+        <div class="ie-section">
+          <div class="head">Import Browser Bookmarks</div>
+          <p class="subtext">Upload a standard <code>bookmarks.html</code> file (Netscape, Chrome, Firefox, Safari, IE) or a Backflip <code>.json</code> export.</p>
+          <div class="ie-file-row">
+            <input type="file" id="importFileInput" accept=".html,.htm,.json" class="nsform">
+          </div>
+          <p class="subtext" style="margin-top: 8px;">Or paste Netscape HTML / JSON directly below:</p>
+          <textarea id="importPasteArea" class="nsform full-input" rows="4" placeholder="<!DOCTYPE NETSCAPE-Bookmark-file-1>&#10;<DL><p>&#10;  <DT><H3>My Links</H3>&#10;  <DL><p>&#10;    <DT><A HREF=&quot;https://example.com&quot;>Example</A>&#10;  </DL><p>&#10;</DL><p>"></textarea>
+          <div class="retro-form-footer">
+            <button type="button" class="retro-pill-btn retro-pill-sm" id="importRunBtn">Import Bookmarks</button>
+            <button type="button" class="retro-btn-secondary" data-close-modal="importExportModal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Classic Info / Press / Help Modal -->
+  <div class="modal-backdrop" id="infoModal" hidden aria-hidden="true">
+    <div class="retro-window" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+      <div class="retro-titlebar">
+        <span class="retro-titlebar-left">
+          <img src="../../assets/backflip-icon.svg" alt="" width="16" height="16">
+          <span id="infoModalTitle">About Backflip</span>
+        </span>
+        <button type="button" class="retro-close-btn" data-close-modal="infoModal" aria-label="Close">X</button>
+      </div>
+      <div class="retro-window-body" id="infoModalBody">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="retro-form-footer" style="padding: 0 12px 12px;">
+        <button type="button" class="retro-btn-secondary" data-close-modal="infoModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

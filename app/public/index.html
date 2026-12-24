@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backflip — Save, Full-Text Search &amp; Share Your Favorite Sites</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/backflip-icon.svg">
+  <link rel="stylesheet" href="/assets/brand.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Subtle Top Utility Bar -->
+  <div class="utility-strip">
+    <div class="utility-inner">
+      <div class="utility-left">
+        <span class="back-prototypes-link" style="font-weight:700;">&#9889; SQLite FTS5 Full-Text Search Live</span>
+        <span class="utility-sep" aria-hidden="true">|</span>
+        <span class="utility-tagline">Stop Bookmarking and Start Backflipping Your Favorite Places.</span>
+      </div>
+      <div class="utility-right">
+        <button type="button" class="utility-btn" id="btn-import-export">Import / Export</button>
+        <span class="utility-sep" aria-hidden="true">&middot;</span>
+        <button type="button" class="utility-btn" id="btn-reset-demo">Reset Demo Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary #660099 Brand Header -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="#explore" class="brand-badge" id="brand-home-link" aria-label="Backflip Home">
+        <img src="/assets/backflip-logo.svg" alt="backflip" class="brand-logo">
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-tab is-active" data-view="explore" aria-current="page">
+          Explore Community
+        </button>
+        <button type="button" class="nav-tab" data-view="public-folders">
+          Public Folders
+          <span class="nav-count" id="nav-public-count">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="my-backflip">
+          My Backflip
+          <span class="nav-count" id="nav-personal-count">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="daily-routine">
+          Daily Routine
+          <span class="nav-count" id="nav-routine-count">0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <form class="universal-search" id="universal-search-form" role="search">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">&#128269;</span>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Full-text search pages, titles, URLs &amp; notes... (/)"
+              autocomplete="off"
+              aria-label="Full-text search bookmarks"
+            >
+            <select id="search-scope" class="search-scope" aria-label="Search scope">
+              <option value="all">All</option>
+              <option value="community">Community</option>
+              <option value="personal">My Backflip</option>
+            </select>
+            <button type="button" class="search-clear" id="search-clear" hidden aria-label="Clear search">&times;</button>
+          </div>
+        </form>
+
+        <button type="button" class="btn-backflip-cta" id="btn-backflip-it">
+          <img src="/assets/backflip-icon.svg" alt="" class="cta-icon" aria-hidden="true">
+          <span>+ Backflip It!</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live SQLite FTS5 Search Results Overlay -->
+  <section class="search-results-section" id="search-results-section" hidden aria-live="polite">
+    <div class="container">
+      <div class="search-results-header">
+        <div>
+          <h2 class="search-results-title" id="search-results-title">Search Results</h2>
+          <p class="search-results-sub" id="search-results-sub">Powered by SQLite FTS5 BM25 ranking with Porter stemming across titles, URLs, tags, notes, and indexed page text.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-exit-search">Close Search (Esc)</button>
+      </div>
+      <div id="search-results-list" class="search-results-list"></div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="main-content" id="main-content">
+
+    <!-- ==================== VIEW 1: EXPLORE COMMUNITY ==================== -->
+    <section class="view-panel" id="view-explore" data-view-panel="explore">
+      <div class="hero-discovery-band">
+        <div class="container">
+          <div class="hero-discovery-card">
+            <div class="hero-top-row">
+              <div class="hero-copy">
+                <div class="hero-kicker">Human-Curated Web Discovery &bull; Since 1999</div>
+                <h1 class="hero-title">Explore What the Community Is Backflipping</h1>
+                <p class="hero-subtitle">
+                  Browse trusted public folders, full-text search indexed web pages, and flip any gem straight into your personal directory in one click.
+                </p>
+              </div>
+              <div class="hero-stats" id="community-stats" aria-label="Community statistics"></div>
+            </div>
+
+            <div class="hot-topics-bar" role="region" aria-label="Hot Topics">
+              <span class="hot-topics-label">&#128293; Hot Topics:</span>
+              <div class="hot-topics-pills" id="hot-topics-pills"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container explore-grid-wrap">
+        <div class="explore-two-col">
+          <div class="panel-card whats-hot-panel">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="panel-badge-orange">Top Backflipped</span>
+                <h2 class="panel-title">What's Hot on Backflip</h2>
+              </div>
+              <div class="panel-controls">
+                <select id="hot-sort-select" class="compact-select" aria-label="Sort trending links">
+                  <option value="flips">Most Flipped</option>
+                  <option value="recent">Recently Added</option>
+                </select>
+              </div>
+            </div>
+            <div class="whats-hot-feed" id="whats-hot-feed"></div>
+          </div>
+
+          <aside class="spotlight-column" aria-label="Backflip Spotlight">
+            <div class="panel-card spotlight-card" id="spotlight-card"></div>
+            <div class="panel-card activity-summary-card" id="activity-summary-card"></div>
+          </aside>
+        </div>
+
+        <section class="featured-folders-section" aria-labelledby="featured-folders-heading">
+          <div class="section-header-row">
+            <div>
+              <h2 class="section-heading" id="featured-folders-heading">Featured Public Folders</h2>
+              <p class="section-subheading">Hand-picked collections you can tour, follow, or clone into your own My Backflip library.</p>
+            </div>
+            <button type="button" class="btn btn-outline-purple btn-sm" id="btn-see-all-public">
+              Browse All Public Folders &rarr;
+            </button>
+          </div>
+          <div class="public-folders-grid" id="explore-folders-grid"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PUBLIC FOLDERS DIRECTORY ==================== -->
+    <section class="view-panel" id="view-public-folders" data-view-panel="public-folders" hidden>
+      <div class="directory-banner">
+        <div class="container directory-banner-inner">
+          <div>
+            <h1 class="page-title">Public Folders Directory</h1>
+            <p class="page-subtitle">Curated community collections plus any folders you publish from My Backflip.</p>
+          </div>
+          <button type="button" class="btn btn-orange" id="btn-publish-own-folder">
+            + Publish a Folder from My Backflip
+          </button>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="directory-toolbar">
+          <div class="filter-tabs" id="public-filter-tabs" role="tablist">
+            <button type="button" class="filter-tab is-active" data-public-filter="all" role="tab">All Public</button>
+            <button type="button" class="filter-tab" data-public-filter="following" role="tab">Following</button>
+            <button type="button" class="filter-tab" data-public-filter="mine" role="tab">Published by Me</button>
+          </div>
+          <div class="directory-toolbar-right">
+            <select id="public-topic-filter" class="compact-select" aria-label="Filter by topic">
+              <option value="all">All Topics</option>
+            </select>
+            <select id="public-sort-select" class="compact-select" aria-label="Sort public folders">
+              <option value="followers">Most Followed</option>
+              <option value="links">Most Bookmarks</option>
+              <option value="newest">Recently Updated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="public-folders-grid" id="public-directory-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: MY BACKFLIP (PERSONAL + SHARING) ==================== -->
+    <section class="view-panel" id="view-my-backflip" data-view-panel="my-backflip" hidden>
+      <div class="container my-backflip-shell">
+        <aside class="folder-sidebar" aria-label="Personal Folders">
+          <div class="sidebar-promo-header">
+            <div class="sidebar-brand-row">
+              <img src="/assets/backflip-icon.svg" alt="" class="sidebar-icon" aria-hidden="true">
+              <div>
+                <div class="sidebar-title">My Backflip</div>
+                <div class="sidebar-handle">@you &bull; Personal Directory</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-purple btn-xs" id="btn-new-folder">+ Folder</button>
+          </div>
+
+          <div class="sidebar-nav-section">
+            <button type="button" class="sidebar-special-item is-active" data-folder-select="__all__">
+              <span class="sidebar-item-label">&#128218; All Bookmarks</span>
+              <span class="sidebar-badge" id="sidebar-all-count">0</span>
+            </button>
+            <button type="button" class="sidebar-special-item" data-folder-select="__routine__">
+              <span class="sidebar-item-label">&#9749; My Daily Routine</span>
+              <span class="sidebar-badge" id="sidebar-routine-count">0</span>
+            </button>
+            <button type="button" class="sidebar-special-item" data-folder-select="__public__">
+              <span class="sidebar-item-label">&#127760; My Public Folders</span>
+              <span class="sidebar-badge" id="sidebar-public-count">0</span>
+            </button>
+          </div>
+
+          <div class="sidebar-divider"></div>
+
+          <div class="sidebar-section-label">Folders</div>
+          <div class="folder-tree" id="personal-folder-tree" role="tree"></div>
+
+          <div class="sidebar-divider"></div>
+
+          <div class="sidebar-section-label">Following (<span id="sidebar-following-count">0</span>)</div>
+          <div class="sidebar-following-list" id="sidebar-following-list"></div>
+        </aside>
+
+        <div class="personal-workspace">
+          <div class="workspace-header" id="workspace-header"></div>
+
+          <div class="workspace-toolbar">
+            <div class="workspace-toolbar-left">
+              <span class="workspace-count" id="workspace-bookmark-count">0 bookmarks</span>
+              <span class="workspace-tip">Every saved URL is automatically crawled &amp; indexed with SQLite FTS5!</span>
+            </div>
+            <div class="workspace-toolbar-right">
+              <select id="personal-sort-select" class="compact-select" aria-label="Sort bookmarks">
+                <option value="newest">Newest First</option>
+                <option value="flips">Most Flipped</option>
+                <option value="alpha">Title A&ndash;Z</option>
+              </select>
+              <button type="button" class="btn btn-orange btn-sm" id="btn-add-bookmark">+ Add Bookmark</button>
+            </div>
+          </div>
+
+          <div class="personal-bookmarks-list" id="personal-bookmarks-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: MY DAILY ROUTINE ==================== -->
+    <section class="view-panel" id="view-daily-routine" data-view-panel="daily-routine" hidden>
+      <div class="routine-hero">
+        <div class="container routine-hero-inner">
+          <div>
+            <div class="hero-kicker">Backflip Classic Feature</div>
+            <h1 class="page-title">&#9749; My Daily Routine</h1>
+            <p class="page-subtitle">Your everyday morning launchpad. Star any bookmark in My Backflip or flip from the community to pin it here.</p>
+          </div>
+          <div class="routine-hero-actions">
+            <button type="button" class="btn btn-orange" id="btn-launch-routine">
+              &#128640; Launch All Routine Sites
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-add-routine-bookmark">
+              + Add to Routine
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="routine-grid" id="daily-routine-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Classic Backflip Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-copy">Backflip &mdash; SQLite FTS5 + Google Cloud Run Edition</span>
+      </div>
+      <div class="footer-right">
+        <button type="button" class="footer-link-btn" id="footer-backflip-it">Backflip It! Bookmarklet</button>
+        <span class="footer-dot">&bull;</span>
+        <button type="button" class="footer-link-btn" id="footer-import-export">Import / Export</button>
+        <span class="footer-dot">&bull;</span>
+        <button type="button" class="footer-link-btn" id="footer-reset-demo">Reset Demo Data</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== INLINE POPOVER: + FLIP TO MY FOLDERS ==================== -->
+  <div class="flip-popover" id="flip-popover" hidden role="dialog" aria-label="Flip to My Folders">
+    <div class="flip-popover-header">
+      <span class="flip-popover-title">&#128278; Flip to My Backflip</span>
+      <button type="button" class="icon-close-btn" id="flip-popover-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="flip-popover-target" id="flip-popover-target"></div>
+    <form id="flip-popover-form" class="flip-popover-form">
+      <label class="field-label" for="flip-folder-select">Choose destination folder</label>
+      <select id="flip-folder-select" class="field-input"></select>
+
+      <label class="field-label" for="flip-new-folder">Or create a new folder</label>
+      <input type="text" id="flip-new-folder" class="field-input" placeholder="e.g., Weekend Reading">
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="flip-daily-routine">
+        <span>Also pin to <strong>My Daily Routine</strong></span>
+      </label>
+
+      <div class="flip-popover-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="flip-popover-cancel">Cancel</button>
+        <button type="submit" class="btn btn-orange btn-sm">Flip It!</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ==================== MODAL BACKDROP & DIALOGS ==================== -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Modal</h2>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

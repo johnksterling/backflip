@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Backflip.com Brand Palette & Design Tokens
+   Extracted from 1999-2000 Wayback Machine archive (style_default.css & GIFs)
+   ========================================================================== */
+
+:root {
+  /* Core Brand Colors */
+  --bf-purple: #660099;                 /* Primary header, outer 2px frame, logo wordmark, module links */
+  --bf-orange: #ff9900;                 /* Brand acrobat, "i" dot, breadcrumbs, pagination, CTA accents */
+  --bf-orange-hover: #ff6600;           /* Hover state for links & interactive orange controls */
+  --bf-signout-hover: #cc6600;          /* Deep burnt orange hover for secondary/signout links */
+  --bf-yellow: #ffcc66;                 /* Left sidebar golden-yellow background */
+  --bf-cream: #fff3cc;                  /* Sidebar promo card top header bar ("My Backflip") */
+
+  /* Surfaces & Backgrounds */
+  --bf-bg-page: #ffffff;                /* Main page & content canvas */
+  --bf-bg-search: #eeeef1;              /* Top search strip & subtle panel background */
+  --bf-bg-surface-subtle: #faf9fc;      /* Modern subtle purple-tinted surface for cards/hover */
+  --bf-bg-hover-yellow: #fff8e1;        /* Subtle warm hover tint for folder items */
+
+  /* Links & Interactive States */
+  --bf-link-violet: #6600ff;            /* Default hyperlink & top-level .folderhead / .linknumb */
+  --bf-link-click: #663399;             /* Active/visited purple link state */
+  --bf-link-module: #660099;            /* Module & subfolder head links */
+  --bf-link-lavender: #cc99ff;          /* Light lavender links on #660099 purple header */
+  --bf-link-periwinkle: #9999cc;        /* Footer links & directory .sort controls */
+
+  /* Neutrals & Typography Colors */
+  --bf-text-black: #000000;             /* Strong headings & .flipit emphasis */
+  --bf-text-body: #333333;              /* Primary body copy */
+  --bf-text-muted: #666666;             /* URLs (.url), copyright, secondary labels */
+  --bf-text-location: #999999;          /* Folder paths (.location) & timestamps */
+  --bf-text-disabled: #aaaaaa;          /* Disabled controls & placeholders */
+  --bf-text-footer-light: #cccccc;      /* Dividers & light footer separators */
+  --bf-text-white: #ffffff;             /* Text on #660099 purple surfaces */
+
+  /* Semantic & Status */
+  --bf-error: #ff0000;                  /* Validation errors & dead-link alerts */
+  --bf-success: #2e7d32;                /* Modern status: saved / healthy link */
+  --bf-border-frame: #660099;           /* Classic 2px portal frame & column divider */
+  --bf-border-subtle: #dcdce2;          /* Modern hairline borders */
+
+  /* Typography */
+  --bf-font-classic: Verdana, Arial, Helvetica, sans-serif;
+  --bf-font-form: "Lucida Grande", "Lucida Sans Unicode", Lucida, sans-serif;
+  --bf-font-modern: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --bf-font-logo: Georgia, "Times New Roman", Times, serif;
+  --bf-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radii & Elevation (for Modern & Social prototypes) */
+  --bf-radius-sm: 4px;
+  --bf-radius-md: 8px;
+  --bf-radius-lg: 12px;
+  --bf-radius-pill: 9999px;
+  --bf-shadow-sm: 0 1px 2px rgba(102, 0, 153, 0.08);
+  --bf-shadow-md: 0 4px 12px rgba(102, 0, 153, 0.12);
+  --bf-shadow-pill-retro: inset 0 2px 3px rgba(255, 255, 255, 0.75), 0 2px 2px rgba(102, 0, 153, 0.25);
+}

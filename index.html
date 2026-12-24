@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backflip Revival — Find it again!</title>
+  <link rel="icon" type="image/svg+xml" href="assets/backflip-icon.svg">
+  <link rel="stylesheet" href="assets/brand.css">
+  <link rel="stylesheet" href="hub.css">
+</head>
+<body>
+
+  <!-- Top Brand Header -->
+  <header class="hub-header" role="banner">
+    <div class="container hub-header-inner">
+      <div class="hub-brand">
+        <a href="index.html" class="hub-logo-badge" aria-label="Backflip Revival Home">
+          <img src="assets/backflip-logo.svg" alt="backflip">
+        </a>
+        <span class="hub-era-badge">Est. 1999 &bull; San Francisco &bull; Revival Suite</span>
+      </div>
+
+      <nav class="hub-header-links" aria-label="Hub quick links">
+        <a href="#prototypes">3 Prototypes</a>
+        <a href="#compare">Compare Directions</a>
+        <a href="#archive">1999 Archive</a>
+        <a href="DESIGN.md">DESIGN.md</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Welcome Hero -->
+  <section class="hub-hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-kicker">
+          <img src="assets/backflip-icon.svg" alt="">
+          <span>Welcome Back to Backflip</span>
+        </div>
+        <h1 class="hero-title">
+          Welcome back to Backflip &mdash; <span class="tagline-accent">Find it again!</span>
+        </h1>
+        <p class="hero-subtitle">
+          A joyful revival of the pioneering 1999 cloud bookmarking portal. Explore three fully interactive,
+          zero-build browser prototypes that preserve Backflip&rsquo;s iconic purple-and-orange DNA, hierarchical
+          personal directory, <strong>My Daily Routine</strong>, and human-curated <strong>Public Folders</strong>.
+        </p>
+        <p class="hero-motto">
+          &ldquo;Stop Bookmarking and Start Backflipping Your Favorite Places.&rdquo;
+        </p>
+      </div>
+
+      <aside class="hero-callout" aria-label="What works out of the box">
+        <h2 class="hero-callout-title">Built to Try Right Now</h2>
+        <ul class="hero-callout-list">
+          <li><strong>100% client-side</strong> &mdash; opens directly in any browser with <code>localStorage</code> persistence.</li>
+          <li><strong>Rich pre-seeded libraries</strong> &mdash; folders, tags, full-text snapshots, and community curators.</li>
+          <li><strong>Backflip It! &amp; Portability</strong> &mdash; interactive quick-save simulator plus Netscape HTML import/export.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <!-- 3 Interactive Prototypes -->
+    <section class="hub-section" id="prototypes">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Choose a Prototype Direction</h2>
+            <p class="section-sub">Each direction shares the same core Backflip data model and brand palette while exploring a distinct product personality.</p>
+          </div>
+        </div>
+
+        <div class="prototypes-grid">
+          <!-- Prototype 1: Retro Classic -->
+          <article class="proto-card proto-card--retro">
+            <div class="proto-preview" aria-hidden="true">
+              <div class="proto-badge-row">
+                <span class="proto-num">Prototype 01</span>
+                <span class="proto-era">1999&ndash;2000 Portal</span>
+              </div>
+              <div class="proto-mini-wireframe">
+                <span class="proto-mini-dot"></span>
+                <span>2px #660099 frame &middot; 208px #ffcc66 sidebar</span>
+              </div>
+            </div>
+            <div class="proto-body">
+              <h3 class="proto-title">Authentic Classic Revival</h3>
+              <p class="proto-tagline">Faithful 2000&ndash;2004 Web 1.0 portal &mdash; actually working</p>
+              <p class="proto-desc">
+                A lovingly faithful recreation of the original Backflip.com portal: stepped white logo tab,
+                Member Login toggle, golden-yellow sidebar with glossy 3D pill buttons, and classic
+                <code>table.directory</code> browsing.
+              </p>
+              <p class="proto-diff-label">Key Differentiators</p>
+              <ul class="proto-highlights">
+                <li><strong>Authentic 2px purple frame</strong> &amp; <code>Verdana</code> 10&ndash;14px typography.</li>
+                <li><strong>Portal Home &amp; Directory modes</strong> with <em>What&rsquo;s Hot</em>, <em>Backflip News</em> press quotes, and <code>Tour It!</code> bar.</li>
+                <li><strong>Retro &ldquo;Backflip It!&rdquo; popup simulator</strong>, <em>My Daily Routine</em> launcher, and Netscape HTML import/export.</li>
+              </ul>
+              <div class="proto-footer">
+                <a class="btn-launch" href="prototypes/01-retro-classic/index.html">
+                  Launch Classic Revival &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Prototype 2: Modern Faithful -->
+          <article class="proto-card proto-card--modern">
+            <div class="proto-preview" aria-hidden="true">
+              <div class="proto-badge-row">
+                <span class="proto-num">Prototype 02</span>
+                <span class="proto-era">Modern Power App</span>
+              </div>
+              <div class="proto-mini-wireframe">
+                <span class="proto-mini-dot"></span>
+                <span>Cmd+K full-text search &middot; Slide-over reader</span>
+              </div>
+            </div>
+            <div class="proto-body">
+              <h3 class="proto-title">Modernized Personal Search Engine</h3>
+              <p class="proto-tagline">Fast, calm, keyboard-first bookmark workspace</p>
+              <p class="proto-desc">
+                Reimagines Backflip as a modern personal search engine while keeping the signature purple,
+                orange, and warm cream palette. Built for instant retrieval across titles, tags, URLs, and
+                archived page text.
+              </p>
+              <p class="proto-diff-label">Key Differentiators</p>
+              <ul class="proto-highlights">
+                <li><strong>Weighted full-text + fuzzy search</strong> (<code>/</code> or <code>Cmd+K</code>) with highlighted reader snippets.</li>
+                <li><strong>Keyboard-first navigation</strong> (<code>j</code>/<code>k</code>, <code>Enter</code>, <code>e</code>, <code>v</code>, <code>n</code>, <code>?</code>) plus List &amp; Card density views.</li>
+                <li><strong>Slide-over Inspector &amp; Link Hygiene</strong> with Reader Snapshot previews and Wayback fallback for broken links.</li>
+              </ul>
+              <div class="proto-footer">
+                <a class="btn-launch" href="prototypes/02-modern-faithful/index.html">
+                  Launch Modern Faithful &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Prototype 3: Social Discovery -->
+          <article class="proto-card proto-card--social">
+            <div class="proto-preview" aria-hidden="true">
+              <div class="proto-badge-row">
+                <span class="proto-num">Prototype 03</span>
+                <span class="proto-era">Community &amp; Sharing</span>
+              </div>
+              <div class="proto-mini-wireframe">
+                <span class="proto-mini-dot"></span>
+                <span>Public Folders &middot; + Flip to My Folders</span>
+              </div>
+            </div>
+            <div class="proto-body">
+              <h3 class="proto-title">Community &amp; Shared Folders</h3>
+              <p class="proto-tagline">Human-curated discovery meets personal library</p>
+              <p class="proto-desc">
+                Celebrates what made Backflip feel human: curated public folders, trusted curators, and
+                effortless sharing. Combines an <em>Explore Community</em> hub with your own <em>My Backflip</em>
+                publishing studio.
+              </p>
+              <p class="proto-diff-label">Key Differentiators</p>
+              <ul class="proto-highlights">
+                <li><strong>Explore Community &amp; Hot Topics</strong> with ranked <em>What&rsquo;s Hot</em> links and one-click <code>+ Flip to My Folders</code>.</li>
+                <li><strong>Backflip Spotlight &amp; Public Folders</strong> featuring curator profiles, <code>Tour It!</code> walkthroughs, and folder cloning.</li>
+                <li><strong>Sharing Studio</strong> with Private / Unlisted / Public visibility pills and classic <em>Email This Folder</em> composer.</li>
+              </ul>
+              <div class="proto-footer">
+                <a class="btn-launch" href="prototypes/03-social-discovery/index.html">
+                  Launch Social Discovery &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Comparison Table -->
+    <section class="hub-section" id="compare">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">At-a-Glance Comparison</h2>
+            <p class="section-sub">How the three prototypes emphasize different facets of Backflip&rsquo;s original vision.</p>
+          </div>
+        </div>
+
+        <div class="compare-card">
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">Dimension</th>
+                  <th scope="col">01 &middot; Retro Classic</th>
+                  <th scope="col">02 &middot; Modern Faithful</th>
+                  <th scope="col">03 &middot; Social Discovery</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Primary Focus</th>
+                  <td>Nostalgic 1999&ndash;2000 portal fidelity &amp; folder directory</td>
+                  <td>Speed, full-text search, keyboard workflows &amp; link hygiene</td>
+                  <td>Community curation, public folders &amp; effortless sharing</td>
+                </tr>
+                <tr>
+                  <th scope="row">Visual Language</th>
+                  <td>Classic 2px <code>#660099</code> tables, <code>#ffcc66</code> sidebar, glossy retro pills</td>
+                  <td>Clean 2-column app shell, sticky purple command bar, warm cream sidebar</td>
+                  <td>Editorial community cards, warm hero topic band, visibility badges</td>
+                </tr>
+                <tr>
+                  <th scope="row">Signature Feature</th>
+                  <td>Member Login toggle, <em>Backflip News</em> &amp; retro popup simulator</td>
+                  <td><code>Cmd+K</code> full-text snapshot search &amp; broken-link Wayback inspector</td>
+                  <td>One-click <em>Flip to My Folders</em>, <em>Backflip Spotlight</em> &amp; <em>Email This Folder</em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design Spec & 1999 Archive Assets -->
+    <section class="hub-section" id="archive">
+      <div class="container">
+        <div class="resources-grid">
+          <!-- Design Specification -->
+          <div class="resource-card resource-card--spec">
+            <h2 class="resource-title">Product &amp; Brand Specification</h2>
+            <p class="resource-desc">
+              Read <a href="DESIGN.md"><strong>DESIGN.md</strong></a> for the complete historical color extraction
+              from the 1999&ndash;2000 Wayback Machine archive, logo anatomy, core data model, weighted full-text
+              search strategy, and production architecture path.
+            </p>
+            <div class="spec-links">
+              <a class="btn-outline" href="DESIGN.md">Open DESIGN.md &rarr;</a>
+              <a class="btn-outline" href="assets/brand.css">Inspect brand.css</a>
+              <a class="btn-outline" href="assets/backflip-logo.svg">Vector Logo SVG</a>
+              <a class="btn-outline" href="assets/backflip-icon.svg">App Icon SVG</a>
+            </div>
+          </div>
+
+          <!-- Original Archived GIFs -->
+          <div class="resource-card resource-card--archive">
+            <h2 class="resource-title">Original 1999&ndash;2000 Archived Assets</h2>
+            <p class="resource-desc">
+              Preserved in <code>assets/archive/</code> from the original Backflip.com Wayback Machine capture.
+              These five GIFs informed our vector logo, color tokens, and retro portal UI.
+            </p>
+            <div class="archive-gallery">
+              <a class="archive-item" href="assets/archive/r3_myb2_logo.gif" target="_blank" rel="noopener">
+                <div class="archive-thumb">
+                  <img src="assets/archive/r3_myb2_logo.gif" alt="Original Backflip logo GIF">
+                </div>
+                <span class="archive-name">r3_myb2_logo.gif</span>
+              </a>
+              <a class="archive-item" href="assets/archive/r3_myb2_btn_mybackflip.gif" target="_blank" rel="noopener">
+                <div class="archive-thumb">
+                  <img src="assets/archive/r3_myb2_btn_mybackflip.gif" alt="Original My Backflip sidebar button GIF">
+                </div>
+                <span class="archive-name">r3_myb2_btn_mybackflip.gif</span>
+              </a>
+              <a class="archive-item" href="assets/archive/r3_myb2_btn_mdrtryit.gif" target="_blank" rel="noopener">
+                <div class="archive-thumb">
+                  <img src="assets/archive/r3_myb2_btn_mdrtryit.gif" alt="Original My Daily Routine Try It GIF">
+                </div>
+                <span class="archive-name">r3_myb2_btn_mdrtryit.gif</span>
+              </a>
+              <a class="archive-item" href="assets/archive/r3_myb2_btn_pubbrowse.gif" target="_blank" rel="noopener">
+                <div class="archive-thumb">
+                  <img src="assets/archive/r3_myb2_btn_pubbrowse.gif" alt="Original Public Folders browse button GIF">
+                </div>
+                <span class="archive-name">r3_myb2_btn_pubbrowse.gif</span>
+              </a>
+              <a class="archive-item" href="assets/archive/r3_myb2_hdr_whatshot.gif" target="_blank" rel="noopener">
+                <div class="archive-thumb">
+                  <img src="assets/archive/r3_myb2_hdr_whatshot.gif" alt="Original What's Hot header GIF">
+                </div>
+                <span class="archive-name">r3_myb2_hdr_whatshot.gif</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="hub-footer" role="contentinfo">
+    <div class="container hub-footer-inner">
+      <div>
+        <strong>Backflip Revival Project</strong> &mdash; Find it again! &bull; Powered by pure HTML5, CSS3 &amp; Vanilla ES6 JS.
+      </div>
+      <div>
+        <a href="prototypes/01-retro-classic/index.html">01 Classic</a> &middot;
+        <a href="prototypes/02-modern-faithful/index.html">02 Modern</a> &middot;
+        <a href="prototypes/03-social-discovery/index.html">03 Social</a> &middot;
+        <a href="DESIGN.md">Design Spec</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
